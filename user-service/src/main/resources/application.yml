@@ -6,7 +6,9 @@ spring:
     name: user-service
 
   config:
-    import: optional:file:../.env[.properties]
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:./.env[.properties]
 
   datasource:
     url: ${USER_DB_URL:jdbc:postgresql://localhost:5433/users_db}
