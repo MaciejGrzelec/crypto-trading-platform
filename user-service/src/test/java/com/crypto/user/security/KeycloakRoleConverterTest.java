@@ -11,8 +11,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class KeycloakRoleConverterTest {
 
-    private final KeycloakRoleConverter converter =
-            new KeycloakRoleConverter();
+    private final KeycloakRoleConverter converter = new KeycloakRoleConverter();
 
     @Test
     void shouldConvertKeycloakRolesToAuthorities() {
@@ -22,8 +21,7 @@ class KeycloakRoleConverterTest {
                 .header("alg", "RS256")
                 .subject("test-user")
                 .claim("realm_access", Map.of(
-                        "roles", List.of("USER", "ADMIN")
-                ))
+                        "roles", List.of("USER", "ADMIN")))
                 .build();
 
         // when
@@ -34,13 +32,11 @@ class KeycloakRoleConverterTest {
                 .extracting(GrantedAuthority::getAuthority)
                 .containsExactlyInAnyOrder(
                         "ROLE_USER",
-                        "ROLE_ADMIN"
-                );
+                        "ROLE_ADMIN");
     }
 
     @Test
     void shouldHandleMissingRealmAccess() {
-
         Jwt jwt = Jwt.withTokenValue("test-token")
                 .header("alg", "RS256")
                 .subject("test-user")
@@ -59,8 +55,7 @@ class KeycloakRoleConverterTest {
                 .subject("test-user")
                 .claim("scope", "openid profile")
                 .claim("realm_access", Map.of(
-                        "roles", List.of("USER")
-                ))
+                        "roles", List.of("USER")))
                 .build();
 
         var authorities = converter.convert(jwt);
