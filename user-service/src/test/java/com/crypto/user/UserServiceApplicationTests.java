@@ -28,14 +28,12 @@ import static org.mockito.Mockito.when;
 )
 class UserServiceApplicationTests {
 
-    @LocalServerPort
-    private int port;
-
-    @MockitoBean
-    private JwtDecoder jwtDecoder;
-
     private final HttpClient httpClient =
             HttpClient.newHttpClient();
+    @LocalServerPort
+    private int port;
+    @MockitoBean
+    private JwtDecoder jwtDecoder;
 
     @Test
     void shouldReturnUnauthorizedWhenTokenIsMissing()
